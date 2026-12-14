@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prevod DE→SR</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 13px/1.45 -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 14px; }
+    h1 { font-size: 16px; margin: 0 0 12px; }
+    h2 { font-size: 13px; margin: 18px 0 6px; }
+    label { display: block; margin: 8px 0 3px; }
+    input, select { width: 100%; box-sizing: border-box; padding: 6px 8px; font: inherit;
+      border: 1px solid #8a8886; border-radius: 4px; background: Field; color: FieldText; }
+    input[type=color] { padding: 2px; height: 32px; width: 64px; }
+    button { font: inherit; padding: 7px 12px; border-radius: 4px; border: 1px solid #0f6cbd;
+      background: #0f6cbd; color: #fff; cursor: pointer; margin: 12px 6px 0 0; }
+    button.secondary { background: transparent; color: inherit; border-color: #8a8886; }
+    button:disabled { opacity: .55; cursor: default; }
+    .hint { opacity: .75; font-size: 12px; margin-top: 3px; }
+    #status { margin-top: 14px; padding: 8px 10px; border-radius: 4px; display: none; white-space: pre-wrap; }
+    #status.ok { display: block; background: rgba(16,124,16,.15); }
+    #status.err { display: block; background: rgba(196,43,28,.18); }
+    #status.info { display: block; background: rgba(15,108,189,.15); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Prevod DE→SR</h1>
+
+  <button id="btnTranslate" type="button">Jetzt übersetzen</button>
+  <div class="hint">Mit Markierung: nur die Markierung, Übersetzung direkt darunter.
+    Ohne Markierung: der ganze eigene Entwurf, Übersetzung an der Cursorposition.</div>
+
+  <h2>Übersetzungsdienst</h2>
+  <label for="provider">Dienst</label>
+  <select id="provider">
+    <option value="claude">Claude (Anthropic API)</option>
+    <option value="translator">Azure Translator</option>
+    <option value="aoai">Azure OpenAI (Sprachmodell)</option>
+  </select>
+
+  <div id="claudeFields">
+    <label for="claudeModel">Modell</label>
+    <select id="claudeModel">
+      <option value="claude-haiku-5-5">Haiku 5.5 – am günstigsten, für Übersetzungen</option>
+      <option value="claude-sonnet-5-5">Sonnet 5.5 – mittlere Preisklasse</option>
+      <option value="claude-opus-5-5">Opus 5.5 – teuer</option>
+    </select>
+    <label for="claudeKey">Anthropic-API-Schlüssel</label>
+    <input id="claudeKey" type="password" autocomplete="off" placeholder="sk-ant-…">
+    <div class="hint">Schlüssel aus der Claude Console. Die API wird nach Verbrauch abgerechnet,
+      getrennt von deinem Claude-Abo.</div>
+  </div>
+
+  <div id="translatorFields" class="hidden">
+    <label for="translatorKey">Translator-Schlüssel</label>
+    <input id="translatorKey" type="password" autocomplete="off">
+    <label for="translatorRegion">Region der Ressource</label>
+    <input id="translatorRegion" type="text" placeholder="westeurope">
+    <label for="translatorEndpoint">Endpunkt</label>
+    <input id="translatorEndpoint" type="url">
+  </div>
+
+  <div id="aoaiFields" class="hidden">
+    <label for="aoaiEndpoint">Endpunkt</label>
+    <input id="aoaiEndpoint" type="url" placeholder="https://NAME.openai.azure.com">
+    <label for="aoaiDeployment">Deployment-Name</label>
+    <input id="aoaiDeployment" type="text">
+    <label for="aoaiKey">API-Schlüssel</label>
+    <input id="aoaiKey" type="password" autocomplete="off">
+  </div>
+
+  <h2>Darstellung</h2>
+  <label for="color">Schriftfarbe der Übersetzung</label>
+  <input id="color" type="color">
+
+  <div>
+    <button id="btnSave" type="button">Speichern</button>
+    <button id="btnTest" type="button" class="secondary">Verbindung testen</button>
+  </div>
+  <div class="hint">Die Schlüssel liegen in den Add-in-Einstellungen deines Postfachs, nicht in den Add-in-Dateien.</div>
+
+  <div id="status" role="status"></div>
+
+  <script src="core.js"></script>
+  <script src="taskpane.js"></script>
+</body>
+</html>
